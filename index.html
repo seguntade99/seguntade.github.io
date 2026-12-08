@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Segun Oguntade · Business Analyst</title>
+<meta name="claude:search" content="Portfolio website for Segun Oguntade, an IT business analyst and digital consultant. Shows selected case studies in CRM, e-commerce and healthcare intake projects, experience, skills, certifications and contact details. Dark editorial layout with a gold accent and numbered sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400;75..100,600;75..100,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Plan: dark editorial portfolio. Bold grotesque display, mono labels, one warm gold accent,
+   numbered sections, case studies framed as Need / Contribution / Value. */
+:root{
+  --bg:#0c0c0d;
+  --surface:#141416;
+  --line:#2a2a2e;
+  --text:#f2efe8;
+  --muted:#9a978f;
+  --accent:#d6b071;
+  --accent-ink:#1a1408;
+  --font-display:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-display);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.accent{color:var(--accent)}
+
+/* Nav */
+header.nav{position:sticky;top:0;z-index:10;background:rgba(12,12,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.brand{font-weight:800;letter-spacing:.02em;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--accent)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.nav ul a{text-decoration:none;font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav ul a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:2px;border:1px solid var(--accent);font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--text);background:transparent;white-space:nowrap}
+.btn:hover{background:rgba(214,176,113,.1)}
+.btn.solid{background:var(--accent);color:var(--accent-ink);font-weight:500}
+.btn.solid:hover{background:#e3bf86}
+
+/* Hero */
+.hero{padding:72px 0 56px}
+.hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
+h1{font-weight:800;font-stretch:80%;font-size:clamp(44px,6.6vw,84px);line-height:.98;letter-spacing:-.02em;margin:0 0 28px;text-wrap:balance}
+.lead{font-size:19px;color:#d6d3cc;max-width:34ch;margin:0 0 34px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ctas .link{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-left:6px}
+.ctas .link:hover{color:var(--text)}
+.portrait{position:relative;aspect-ratio:4/5;background:radial-gradient(120% 90% at 50% 18%,#3b3427 0%,#1d1a14 48%,#0c0c0d 100%);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.portrait::before{content:"";position:absolute;inset:14px;border:1px solid rgba(214,176,113,.35);pointer-events:none;z-index:1}
+.portrait img{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:92%;height:auto;max-height:96%;object-fit:contain;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+.initials{font-weight:800;font-stretch:80%;font-size:clamp(96px,12vw,150px);color:var(--accent);letter-spacing:-.03em;line-height:1}
+.badge{z-index:2;position:absolute;right:20px;top:20px;background:var(--bg);border:1px solid var(--line);padding:14px 18px;min-width:200px}
+.badge .mono{display:block;margin-bottom:4px;font-size:11px}
+.badge strong{font-weight:600}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-top:20px;padding-bottom:20px}
+
+/* Sections */
+section{padding:112px 0}
+section + section{border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:end;margin-bottom:56px}
+.sec-head h2{font-weight:800;font-stretch:82%;font-size:clamp(36px,4.6vw,58px);line-height:1.02;letter-spacing:-.015em;margin:14px 0 0;text-wrap:balance}
+.sec-head p{margin:0;color:var(--muted);max-width:52ch}
+.num{color:var(--accent)}
+
+/* Case studies */
+.cases{display:grid;gap:20px}
+.case{display:grid;grid-template-columns:.9fr 1.4fr;background:var(--surface);border:1px solid var(--line)}
+.case-head{padding:36px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.case-head h3{font-weight:700;font-size:28px;line-height:1.15;margin:0}
+.case-head .meta{color:var(--muted);font-size:15px;margin:0}
+.tag{align-self:flex-start;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);padding:5px 9px}
+.tag.muted{border-color:var(--line);color:var(--muted)}
+.case-body{padding:36px;display:grid;gap:26px}
+.row{display:grid;grid-template-columns:130px 1fr;gap:18px}
+.row .mono{padding-top:4px}
+.row p{margin:0;color:#d6d3cc}
+.row ul{margin:0;padding-left:18px;color:#d6d3cc}
+.row li{margin-bottom:6px}
+.value p{color:var(--text)}
+.value strong{color:var(--accent);font-weight:700}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.step{padding:32px 28px 8px 0;border-right:1px solid var(--line);margin-right:28px}
+.step:last-child{border-right:0;margin-right:0}
+.step .num{font-family:var(--font-mono);font-size:13px;letter-spacing:.1em}
+.step h3{font-size:22px;font-weight:700;margin:14px 0 10px;line-height:1.2}
+.step p{margin:0;color:var(--muted);font-size:16px}
+
+/* Experience */
+.jobs{border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:260px 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--line)}
+.job .when{font-family:var(--font-mono);font-size:13px;color:var(--muted);letter-spacing:.04em}
+.job .where{margin-top:8px;color:var(--muted);font-size:15px}
+.job h3{font-size:26px;font-weight:700;margin:0 0 8px;line-height:1.2}
+.job .co{color:var(--accent);margin:0 0 16px;font-size:16px}
+.job p{margin:0 0 14px;color:#d6d3cc}
+.job ul{margin:0;padding-left:18px;color:#c7c4bd}
+.job li{margin-bottom:8px;font-size:16px}
+
+/* Skills & credentials */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--surface);border:1px solid var(--line);padding:36px}
+.panel h3{font-size:22px;font-weight:700;margin:0 0 22px}
+.skill-group{margin-bottom:22px}
+.skill-group:last-child{margin-bottom:0}
+.skill-group .mono{display:block;margin-bottom:10px;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);padding:6px 11px;font-size:14px;color:#d6d3cc}
+.cert{padding:16px 0;border-bottom:1px solid var(--line)}
+.cert:last-child{border-bottom:0;padding-bottom:0}
+.cert:first-of-type{padding-top:0}
+.cert strong{display:block;font-weight:600;font-size:17px}
+.cert span{color:var(--muted);font-size:15px}
+
+/* Contact */
+.contact{padding:120px 0}
+.contact h2{font-weight:800;font-stretch:82%;font-size:clamp(44px,6vw,80px);line-height:1;letter-spacing:-.02em;margin:14px 0 24px;text-wrap:balance}
+.contact .intro{color:var(--muted);max-width:56ch;margin:0 0 40px;font-size:18px}
+.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+.contact-grid > div{padding:28px 24px 0 0}
+.contact-grid .mono{display:block;margin-bottom:10px}
+.contact-grid a,.contact-grid span.val{font-size:17px;text-decoration:none;word-break:break-word}
+.contact-grid a:hover{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:28px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* Responsive */
+@media (max-width:960px){
+  .hero .grid,.sec-head,.two{grid-template-columns:1fr}
+  .portrait{aspect-ratio:4/3;max-width:520px}
+  .case{grid-template-columns:1fr}
+  .case-head{border-right:0;border-bottom:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0;margin-right:0}
+  .step:nth-child(-n+2){padding-bottom:32px}
+  .job{grid-template-columns:1fr;gap:14px}
+  .contact-grid{grid-template-columns:1fr 1fr}
+  .nav ul{display:none}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:76px 0}
+  .case-head,.case-body,.panel{padding:24px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .steps{grid-template-columns:1fr}
+  .step{border-right:0;margin-right:0;padding-right:0;border-bottom:1px solid var(--line);padding-bottom:28px}
+  .contact-grid{grid-template-columns:1fr}
+  .nav .btn{padding:10px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">SEGUN <span>OGUNTADE</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn" href="https://linkedin.com/in/segun-oguntade/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow mono">IT Business Analyst · Process Optimization &amp; Systems Transformation</p>
+      <h1>Connecting the dots between <span class="accent">business, technology</span> and transformation.</h1>
+      <p class="lead">I help organizations navigate complexity, align stakeholders and deliver enterprise solutions that solve real business problems.</p>
+      <div class="ctas">
+        <a class="btn solid" href="mailto:seguntade99@gmail.com">Let&rsquo;s talk &#8599;</a>
+        <a class="btn" href="https://drive.google.com/file/d/17EjCdtReTlglSUJ2oPwbS9k_fX5R-ZFv/view?usp=sharing" target="_blank" rel="noopener">Download resume &darr;</a>
+        <a class="link" href="#work">Explore selected work &darr;</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="photo.png" alt="Portrait of Segun Oguntade" width="286" height="282">
+      <div class="badge">
+        <span class="mono">Based in</span>
+        <strong>Alberta, Canada</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip mono">
+  <div class="wrap">
+    <span>Business analysis</span>
+    <span>Process optimization</span>
+    <span>Systems integration</span>
+    <span>UAT &amp; releases</span>
+    <span>Agile delivery</span>
+  </div>
+</div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="mono"><span class="num">01</span> / Selected work</p>
+        <h2>Problems I worked on, and what changed.</h2>
+      </div>
+      <p>Each case study follows the same path: the need, what I contributed, and the outcome. Where a result was shared with a wider team, I say so.</p>
+    </div>
+
+    <div class="cases">
+
+      <article class="case">
+        <div class="case-head">
+          <span class="tag muted">Volunteer · In progress</span>
+          <h3>Patient intake and records management</h3>
+          <p class="meta">Aurora Behavioral Health System · Business Consultant (volunteer) · 2026 to present</p>
+        </div>
+        <div class="case-body">
+          <div class="row">
+            <span class="mono">Need</span>
+            <p>Patient information lived across spreadsheet-based records. Registration and lookups were manual, which created duplicate records and inconsistent information.</p>
+          </div>
+          <div class="row">
+            <span class="mono">Contribution</span>
+            <ul>
+              <li>Ran discovery sessions with clinical and administrative staff to map registration and records workflows.</li>
+              <li>Proposed one centralized intake application: registration, unique-ID search, status tracking and document management.</li>
+              <li>Defined requirements for exchanging and validating patient information with the existing EHR.</li>
+            </ul>
+          </div>
+          <div class="row value">
+            <span class="mono">Goal</span>
+            <p>Fewer duplicate records and less manual entry, with more accurate, consistent patient information. Requirements are being validated before development begins.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <span class="tag">Enterprise CRM</span>
+          <h3>Enterprise CRM revamp across Sales, Marketing and Operations</h3>
+          <p class="meta">Franklin Templeton Investments · Business Analyst · 2023 to 2025</p>
+        </div>
+        <div class="case-body">
+          <div class="row">
+            <span class="mono">Need</span>
+            <p>Client data gaps across business units affected KYC, regulatory reporting and audit, and the same data fed the SEI wealth platform downstream.</p>
+          </div>
+          <div class="row">
+            <span class="mono">Contribution</span>
+            <ul>
+              <li>Assessed data gaps and standardized fields, business rules and validation logic with Compliance.</li>
+              <li>Defined API specifications, field mappings and validation for online lead capture across the public website, Dynamics 365 and Marketo.</li>
+              <li>Defined a CRM-based servicing workflow with routing, approvals, notifications, SLA tracking and audit history.</li>
+              <li>Defined reconciliation scenarios for the daily Dynamics 365-to-SEI transfer and validated them in both UAT environments.</li>
+            </ul>
+          </div>
+          <div class="row value">
+            <span class="mono">Value</span>
+            <p><strong>28%</strong> increase in CRM lead capture. Client and account change requests moved from <strong>3 to 5 business days</strong> to <strong>within one business day</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-head">
+          <span class="tag">E-commerce operations</span>
+          <h3>Digital Commerce &amp; Supply Chain Transformation</h3>
+          <p class="meta">Sobeys Inc. · Business Operations Analyst · 2020 to 2023</p>
+        </div>
+        <div class="case-body">
+          <div class="row">
+            <span class="mono">Need</span>
+            <p>After the Phase 1 rollout with Ocado Technologies, gaps in product information, images, stock availability and pricing were hurting order picking and customer satisfaction.</p>
+          </div>
+          <div class="row">
+            <span class="mono">Contribution</span>
+            <ul>
+              <li>Set catalogue completeness and inventory availability requirements to align online stock with warehouse levels.</li>
+              <li>Documented pricing, promotion and substitution rules, including how to handle out-of-stock items.</li>
+              <li>Mapped dependencies across ordering, SAP inventory, order management and fulfillment, and tracked Ocado deliverables.</li>
+              <li>Wrote UAT scenarios across core domains, logged defects and retested after each fix.</li>
+            </ul>
+          </div>
+          <div class="row value">
+            <span class="mono">Value</span>
+            <p>Contributed to a Phase 2 initiative with a <strong>30%</strong> improvement in fulfillment accuracy, an <strong>18%</strong> reduction in combined product data and order-related errors, and a <strong>20%</strong> increase in successfully completed online orders.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="mono"><span class="num">02</span> / How I work</p>
+        <h2>I approach the problem before the solution.</h2>
+      </div>
+      <p>I challenge assumptions early, translate business needs into clear requirements, and stay with the work through release.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="num">01</span>
+        <h3>Understand</h3>
+        <p>Talk to the people doing the work, and find the process behind the request before deciding what to build.</p>
+      </div>
+      <div class="step">
+        <span class="num">02</span>
+        <h3>Make it tangible</h3>
+        <p>Turn the findings into business rules, user stories, acceptance criteria, process maps and wireframes.</p>
+      </div>
+      <div class="step">
+        <span class="num">03</span>
+        <h3>Keep teams aligned</h3>
+        <p>Coordinate across business, Compliance, Engineering, QA and vendor partners so each change means the same thing to everyone.</p>
+      </div>
+      <div class="step">
+        <span class="num">04</span>
+        <h3>Validate and deliver</h3>
+        <p>Build UAT scenarios, manage defects through retest, and support release sign-off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="mono"><span class="num">03</span> / Experience</p>
+        <h2>Six years across financial services, retail and healthcare.</h2>
+      </div>
+      <p>Enterprise and operations roles, most recently in CRM and digital transformation.</p>
+    </div>
+    <div class="jobs">
+
+      <div class="job">
+        <div>
+          <p class="when">03/2026 &ndash; Present</p>
+          <p class="where">Remote</p>
+        </div>
+        <div>
+          <h3>Business Consultant (Volunteer)</h3>
+          <p class="co">Aurora Behavioral Health System Inc</p>
+          <ul>
+            <li>Support discovery and solution design for patient intake and records management.</li>
+            <li>Identify duplicate records and repeated data entry, and document the process gaps behind them.</li>
+            <li>Define future-state workflows, business rules and EHR integration requirements, including identity matching and exception handling.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div>
+          <p class="when">04/2023 &ndash; 10/2025</p>
+          <p class="where">Remote</p>
+        </div>
+        <div>
+          <h3>Business Analyst</h3>
+          <p class="co">Franklin Templeton Investments</p>
+          <ul>
+            <li>Led requirements for the Dynamics 365 CRM revamp across Sales, Marketing and Operations, covering data quality, KYC and regulatory reporting.</li>
+            <li>Designed the public website integration with Dynamics 365 and Marketo, and the Power Automate servicing workflow.</li>
+            <li>Reviewed Dynamics 365-to-SEI mappings and daily transfers, traced missing records, duplicates and rejected transactions, and validated reconciliation scenarios.</li>
+            <li>Maintained requirements and user stories in Jira and Confluence, and supported sprints, UAT, defect management and MVP releases.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div>
+          <p class="when">04/2020 &ndash; 03/2023</p>
+          <p class="where">Toronto, ON</p>
+        </div>
+        <div>
+          <h3>Business Operations Analyst</h3>
+          <p class="co">Sobeys Inc.</p>
+          <ul>
+            <li>Supported online ordering, catalogue, pricing, inventory and warehouse fulfillment for the online grocery platform.</li>
+            <li>Defined product data, availability and order requirements, and worked with Ocado Technologies to clarify integration needs and resolve issues.</li>
+            <li>Developed functional requirements, test cases and UAT support across product data, pricing, promotions, inventory and online orders.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="mono"><span class="num">04</span> / Skills &amp; credentials</p>
+        <h2>Tools and certifications.</h2>
+      </div>
+      <p>Business analysis, process improvement, integration and delivery, backed by formal certification.</p>
+    </div>
+    <div class="two">
+      <div class="panel">
+        <h3>Core skills</h3>
+        <div class="skill-group">
+          <span class="mono">Business analysis</span>
+          <div class="chips"><span>Requirements elicitation</span><span>BRD</span><span>Functional requirements</span><span>User stories</span><span>Acceptance criteria</span><span>Business rules</span><span>Traceability</span></div>
+        </div>
+        <div class="skill-group">
+          <span class="mono">Process improvement</span>
+          <div class="chips"><span>Current &amp; future-state mapping</span><span>Gap analysis</span><span>Workflow optimization</span><span>Data mapping</span></div>
+        </div>
+        <div class="skill-group">
+          <span class="mono">Systems &amp; integration</span>
+          <div class="chips"><span>Dynamics 365</span><span>REST APIs</span><span>Data quality</span><span>Interface requirements</span></div>
+        </div>
+        <div class="skill-group">
+          <span class="mono">Testing &amp; delivery</span>
+          <div class="chips"><span>Agile / Scrum</span><span>SDLC</span><span>UAT</span><span>Regression testing</span><span>Defect management</span><span>Release readiness</span></div>
+        </div>
+        <div class="skill-group">
+          <span class="mono">Tools</span>
+          <div class="chips"><span>Jira</span><span>Confluence</span><span>ServiceNow</span><span>Visio</span><span>Miro</span><span>Postman</span><span>Power BI</span><span>SQL</span><span>Excel</span><span>Microsoft 365 Copilot</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Education &amp; certifications</h3>
+        <div class="cert"><strong>B.Sc. Business Administration</strong><span>Ahmadu Bello University, Zaria, Nigeria</span></div>
+        <div class="cert"><strong>Certified Business Analysis Professional (CBAP)</strong><span>IIBA</span></div>
+        <div class="cert"><strong>Project Management Professional (PMP)</strong><span>PMI</span></div>
+        <div class="cert"><strong>Certified Scrum Product Owner (CSPO)</strong><span>Scrum Alliance</span></div>
+        <div class="cert"><strong>Enterprise Design Thinking Practitioner</strong><span>IBM</span></div>
+        <div class="cert"><strong>Power BI Certification</strong><span>Datacense</span></div>
+        <div class="cert"><strong>Microsoft 365 Copilot Certification</strong><span>Microsoft &amp; LinkedIn</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <p class="mono"><span class="num">05</span> / Contact</p>
+    <h2>Let&rsquo;s make the next step <span class="accent">clear.</span></h2>
+    <p class="intro">For conversations about business analysis, CRM and digital transformation, or solution delivery, get in touch.</p>
+    <div class="contact-grid">
+      <div>
+        <span class="mono">Email</span>
+        <a href="mailto:seguntade99@gmail.com">seguntade99@gmail.com</a>
+      </div>
+      <div>
+        <span class="mono">Phone</span>
+        <span class="val">+1 416 887 9985</span>
+      </div>
+      <div>
+        <span class="mono">LinkedIn</span>
+        <a href="https://linkedin.com/in/segun-oguntade/" target="_blank" rel="noopener">linkedin.com/in/segun-oguntade</a>
+      </div>
+      <div>
+        <span class="mono">Location</span>
+        <span class="val">Alberta, Canada</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">Segun Oguntade · Business Analyst</span>
+    <span class="mono">&copy; 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
